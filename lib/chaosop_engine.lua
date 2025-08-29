@@ -47,47 +47,6 @@ local mnames = {
   params:add_control("yamo", "y Amount", controlspec.new(0, 10, "lin", 0, 1, ""))
   
   
-  params:add_option('crow_in_mode', "crow in", {"none", "a,b", "multipl,speed", "x amount,y amount"})
-  params:set_action('crow_in_mode', function(o)
-		       if o == 1 then
-			  crow.input[1].mode('none')
-			  crow.input[2].mode('none')
-		       elseif o == 2 then
-			  crow.input[1].mode('stream', 0.01)
-			  crow.input[1].stream = function(v)
-			     params:set('mod_a', v*100)
-			  end
-			  crow.input[2].mode('stream', 0.01)
-			  crow.input[2].stream = function(v)
-			     params:set('mod_b', v*100)
-			  end
-		       elseif o == 3 then
-			  crow.input[1].mode('stream', 0.01)
-			  crow.input[1].stream = function(v)
-			     params:set('multipl', v*100)
-			  end
-			  crow.input[2].mode('stream', 0.01)
-			  crow.input[2].stream = function(v)
-			     params:set('speedval', v*100)
-			  end
-		       elseif o == 4 then
-			  crow.input[1].mode('stream', 0.01)
-			  crow.input[1].stream = function(v)
-			     params:set('xamo', v)
-			  end
-			  crow.input[2].mode('stream', 0.01)
-			  crow.input[2].stream = function(v)
-			     params:set('yamo', v)
-			  end
-		       end
-  end)
-  params:add_control('crow_slew', "crow slew", controlspec.new(0, 1, 'lin', 0, 0.02, "s"))
-  params:set_action('crow_slew', function(v)
-		       crow.output[1].slew = v
-		       crow.output[2].slew = v
-		       crow.output[3].slew = v
-  end)
-
 
 -- this table establishes an order for parameter initialization:
 local param_names = {"mul01", "mul02", "mul03","freq01", "freq02", "freq03"}

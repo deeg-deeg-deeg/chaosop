@@ -174,13 +174,10 @@ end
 function init()
 
   Noize.add_params()
+  init_crow()
   
   x0 = 0.01
   y0 = -0.02
-
-  crow.output[1].slew = 0.03
-  crow.output[2].slew = 0.03
-  crow.output[3].slew = 0.03
 
   intro()
   
@@ -488,8 +485,54 @@ function init()
 
 end
 
+function init_crow()
+   params:add_option('chaosop_crow_in_mode', "crow in", {"none", "a,b", "multipl,speed", "x amount,y amount"})
+   params:set_action('chaosop_crow_in_mode', set_crow_in_mode)
 
+   params:add_control('chaosop_crow_slew', "crow slew", controlspec.new(0, 1, 'lin', 0, 0.02, "s")) -- could be a function of the speed as well
+   params:set_action('chaosop_crow_slew', set_crow_slew)
+   params:set('chaosop_crow_slew', 0.02) -- doesn't it back on add?
+end
 
+function set_crow_in_mode(mode)
+   if mode == 1 then
+      crow.input[1].mode('none')
+      crow.input[2].mode('none')
+   elseif mode == 2 then
+      crow.input[1].mode('stream', 0.01)
+      crow.input[1].stream = function(v)
+	 params:set('mod_a', v*100)
+      end
+      crow.input[2].mode('stream', 0.01)
+      crow.input[2].stream = function(v)
+	 params:set('mod_b', v*100)
+      end
+   elseif mode == 3 then
+      crow.input[1].mode('stream', 0.01)
+      crow.input[1].stream = function(v)
+	 params:set('multipl', v*100)
+      end
+      crow.input[2].mode('stream', 0.01)
+      crow.input[2].stream = function(v)
+	 params:set('speedval', v*100)
+      end
+   elseif mode == 4 then
+      crow.input[1].mode('stream', 0.01)
+      crow.input[1].stream = function(v)
+	 params:set('xamo', v)
+      end
+      crow.input[2].mode('stream', 0.01)
+      crow.input[2].stream = function(v)
+	 params:set('yamo', v)
+      end
+   end
+end
+
+function set_crow_slew(v)
+   crow.output[1].slew = v
+   crow.output[2].slew = v
+   crow.output[3].slew = v
+end
 
   
 function enc(n,d)
