@@ -44,9 +44,10 @@ local mnames = {
   params:add_control("speedval", "Speed", controlspec.new(1, 1000, "lin", 0, 1, ""))
   
   params:add_control("xamo", "X Amount", controlspec.new(0, 10, "lin", 0, 1, ""))
-  params:add_control("yamo", "y Amount", controlspec.new(0, 10, "lin", 0, 1, ""))
+  params:add_control("yamo", "Y Amount", controlspec.new(0, 10, "lin", 0, 1, ""))
   
   
+
 -- this table establishes an order for parameter initialization:
 local param_names = {"mul01", "mul02", "mul03","freq01", "freq02", "freq03"}
 
