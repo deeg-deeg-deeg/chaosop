@@ -178,6 +178,10 @@ function init()
   x0 = 0.01
   y0 = -0.02
 
+  crow.output[1].slew = 0.03
+  crow.output[2].slew = 0.03
+  crow.output[3].slew = 0.03
+
   intro()
   
      
@@ -349,7 +353,7 @@ function init()
       else
         y0 = y1
       end   
- 
+
         
       frcount = frcount+1
         
@@ -447,6 +451,11 @@ function init()
 	 local ccy = params:get("midi_cc_y")
 	 midi_device[target]:cc(ccy, valy, midi_chan_y)
       end
+
+      -- Send freq01 from crow 1, x crow from 2, y crow from 3.
+      crow.output[1].volts = params:get('freq01') / 2000
+      crow.output[2].volts = sendx / 2000
+      crow.output[3].volts = sendy / 2000
         
         redraw()
         
