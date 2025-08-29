@@ -486,7 +486,7 @@ function init()
 end
 
 function init_crow()
-   params:add_option('chaosop_crow_in_mode', "crow in", {"none", "a,b", "multipl,speed", "x amount,y amount"})
+   params:add_option('chaosop_crow_in_mode', "crow in", {"none", "A,B", "Mod Multiplier,Speed", "X Amount,Y Amount"})
    params:set_action('chaosop_crow_in_mode', set_crow_in_mode)
 
    params:add_control('chaosop_crow_slew', "crow slew", controlspec.new(0, 1, 'lin', 0, 0.02, "s")) -- could be a function of the speed as well
